@@ -8,23 +8,6 @@ interface NormalizedData<T extends { id: string }> {
   allIds: string[];
 }
 
-const normalizeData1 = <T extends { id: string }>(
-    unnormalizedData: T[]
-): NormalizedData<T> => {
-    return unnormalizedData.reduce<NormalizedData<T>>(
-        (acc, item) => {
-        acc.byId[item.id] = item
-        acc.allIds.push(item.id)
-
-        return acc
-    },
-    {
-        byId: {},
-        allIds: []
-    }
-);
-};
-
 const normalizeData = <T extends { id: string }>(
   unnormalizedData: T[]
 ): NormalizedData<T> => {
